@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --oink-magenta: #E6007E;
+    --oink-magenta-dark: #C20069;
+    --oink-yellow: #FFE600;
+    --oink-cyan: #00AEEF;
+    --oink-ink: #141418;
+  }
+
+  .dark {
+    --oink-magenta: #FF2A9D;
+    --oink-magenta-dark: #E6007E;
+    --oink-yellow: #FFE838;
+    --oink-cyan: #1CC5FF;
+    --oink-ink: #F5F5F7;
+  }
+
+  html,
+  body {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    font-family: var(--font-sans);
+  }
+
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iPhone Safe Area utilities (Dynamic Island & Home Indicator) */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 8px);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+
+.px-safe {
+  padding-left: max(env(safe-area-inset-left, 0px), 16px);
+  padding-right: max(env(safe-area-inset-right, 0px), 16px);
+}
+
+/* Tactile Oink Rulebook Pressable Shadows */
+.oink-card {
+  box-shadow: 0 3px 0 0 rgba(20, 20, 24, 0.9);
+}
+
+.dark .oink-card {
+  box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+.oink-btn-shadow {
+  box-shadow: 0 4px 0 0 rgba(20, 20, 24, 0.92);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+
+.oink-btn-shadow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 rgba(20, 20, 24, 0.92);
+}
+
+.dark .oink-btn-shadow {
+  box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.75);
+}
+
+.dark .oink-btn-shadow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.75);
+}
+
+/* Smooth screen transition animations (compositor-only: transform & opacity) */
+@keyframes screenEnterRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenEnterUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes chipPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes countdownPunch {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes victorySpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes victoryTrophyPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.14) rotate(5deg);
+  }
+  82% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes victoryHaloPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.16);
+  }
+}
+
+.animate-screen-enter {
+  animation: screenEnterRight 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-screen-up {
+  animation: screenEnterUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-chip-pop {
+  animation: chipPop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-countdown-punch {
+  animation: countdownPunch 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+.animate-victory-spin {
+  animation: victorySpinSlow 16s linear infinite;
+}
+
+.animate-victory-trophy {
+  animation: victoryTrophyPop 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-victory-halo {
+  animation: victoryHaloPulse 2.4s ease-in-out infinite;
+}
+
+/* Smooth dual-theme surface transitions */
+.theme-surface {
+  transition: background-color 240ms ease, border-color 240ms ease, color 200ms ease;
+}
+
+/* Subtle custom scrollbars for internal lists only (players list / settings) */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 140, 0.25) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 140, 0.28);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-enter,
+  .animate-screen-up,
+  .animate-modal-pop,
+  .animate-chip-pop,
+  .animate-countdown-punch,
+  .animate-float-gentle,
+  .animate-victory-spin,
+  .animate-victory-trophy,
+  .animate-victory-halo {
+    animation: none !important;
+  }
+  .oink-btn-shadow,
+  .theme-surface {
+    transition: none !important;
+  }
+}

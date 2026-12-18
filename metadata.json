@@ -1,0 +1,6 @@
+{
+  "name": "Горе-художник в Нью-Йорке",
+  "description": "Помощник для настольной игры «Горе-художник в Нью-Йорке».",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

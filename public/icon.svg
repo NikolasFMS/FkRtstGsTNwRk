@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Signature Oink Games Hot Magenta background -->
+  <rect width="512" height="512" rx="112" fill="#E6007E"/>
+  <!-- Electric Yellow horizontal rulebook band -->
+  <rect x="0" y="218" width="512" height="76" fill="#FFE600"/>
+  <!-- Minimalist Fake Artist Cyan silhouette (Oink Games style) -->
+  <path d="M118 456C118 358 176 310 256 310C336 310 394 358 394 456" fill="#00AEEF" stroke="#141418" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="256" cy="206" rx="84" ry="96" fill="#00AEEF" stroke="#141418" stroke-width="18"/>
+  <!-- Minimalist Oink character eyes, L-nose, wry smile -->
+  <circle cx="224" cy="192" r="9" fill="#141418"/>
+  <circle cx="288" cy="192" r="9" fill="#141418"/>
+  <path d="M256 178V218H242" stroke="#141418" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 244C248 254 266 254 278 242" stroke="#141418" stroke-width="11" stroke-linecap="round"/>
+  <!-- Secret "X" Card held at bottom right -->
+  <g transform="rotate(-12 368 354)">
+    <rect x="308" y="286" width="122" height="148" rx="22" fill="#FFFFFF" stroke="#141418" stroke-width="16"/>
+    <path d="M342 332L396 388M396 332L342 388" stroke="#E6007E" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>
